@@ -13,8 +13,8 @@ dependencies = [
     "googlemaps>=4.10.0",
     "jupyter>=1.1.1",
     "matplotlib>=3.9.3",
-    "notebook>=7.3.1",
     "numpy>=2.2.0",
+    "pandas>=2.2.3",
     "pdf2image>=1.17.0",
     "pdfplumber>=0.11.4",
     "pillow>=11.0.0",
@@ -22,8 +22,8 @@ dependencies = [
     "pre-commit>=4.0.1",
     "pyarrow>=18.1.0",
     "pytesseract>=0.3.13",
+    "requests>=2.32.3",
     "scikit-learn>=1.6.0",
-    "us>=3.2.0",
 ]
 
 [tool.ruff]
