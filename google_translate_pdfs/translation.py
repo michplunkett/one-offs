@@ -1,6 +1,7 @@
 """Contains the Google Translate API logic."""
 
-import six
+import re
+
 from google.cloud import translate_v2 as translate
 
 from util.constants import ENCODING_STANDARD
@@ -13,7 +14,7 @@ def gcloud_translate(src_lang, target_lang, text):
     """Get the Google Translate API client."""
     translate_client = translate.Client()
 
-    if isinstance(text, six.binary_type):
+    if isinstance(text, bytes):
         text = text.decode(ENCODING_STANDARD)
 
     results = []
@@ -27,12 +28,11 @@ def gcloud_translate(src_lang, target_lang, text):
             t, source_language=src_lang, target_language=target_lang
         )
         if resp[KEY_TRANSLATED_TEXT]:
-            results.append(
+            translated = (
                 resp[KEY_TRANSLATED_TEXT]
                 .replace("&#39;", "'")
                 .replace("&quot;", '"')
-                .replace("\t+", " ")
-                .replace("\n", " ")
             )
+            results.append(re.sub(r"\t+|\n", " ", translated))
 
     return results

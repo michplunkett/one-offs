@@ -1,5 +1,5 @@
-## What does this pull request add?
+## Describe your changes
 
 
-## How was it tested?
+## Checklist before requesting a review
 - [ ] Manually tested code.
