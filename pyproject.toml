@@ -25,3 +25,17 @@ dependencies = [
     "scikit-learn>=1.6.0",
     "us>=3.2.0",
 ]
+
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.lint]
+# G010, PGH004, PGH005 and S307 replace the pygrep-hooks checks.
+select = ["B", "C", "E", "F", "W", "I", "G010", "PGH004", "PGH005", "S307"]
+ignore = ["E203", "E261", "E402", "E501", "W391"]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["E721", "E722"]
