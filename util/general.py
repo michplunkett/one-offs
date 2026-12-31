@@ -3,20 +3,13 @@ Stores non-specific domain functions that are used in multiple files.
 """
 
 
-def list_to_parsed_set(unparsed_list: [str], delimiter: str = "/"):
-    unparsed_list.sort()
-    parsed_set = set()
-    for element in unparsed_list:
-        if delimiter in element:
-            for p in element.split(delimiter):
-                fmt_element = p.strip()
-                if p:
-                    parsed_set.add(fmt_element)
-        else:
-            fmt_element = element.strip()
-            parsed_set.add(fmt_element)
+def split_types(value: str, delimiter: str = "/") -> set[str]:
+    """Split a delimited value into its unique, stripped, non-empty parts."""
+    return {part.strip() for part in value.split(delimiter) if part.strip()}
 
-    # Remove any empty values from set
-    if "" in parsed_set:
-        parsed_set.remove("")
-    return parsed_set
+
+def list_to_parsed_set(
+    unparsed_list: list[str], delimiter: str = "/"
+) -> set[str]:
+    """Return the unique parts found across many delimited values."""
+    return set().union(*(split_types(v, delimiter) for v in unparsed_list))
