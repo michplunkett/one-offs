@@ -1,12 +1,8 @@
 .DEFAULT_GOAL := lint
 
-.PHONY: env
-env:
-	uv venv
-
 .PHONY: install
 install:
-	uv pip install -r pyproject.toml
+	uv sync
 
 .PHONY: lint
 lint:
